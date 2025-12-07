@@ -1,0 +1,200 @@
+<html>
+    <head>
+        <title>Лабораторна робота №1 – Криворучко Юрій</title>
+        <meta charset="UTF8">
+        <meta name="Description" content="Kurbala Maks`s Lab 1 of WebProgAndWebDesign">
+        <meta name="Keywords" content="html, lab, web programming, web design, Kurbala">
+    </head>
+    <body bgcolor="#eeee99" text="#002830EE">
+        <h1><p align="center">Про себе</p></h1>
+        <p align="justify">
+            Я - Курбала Максим Сергійович, студент групи 305-ТН 
+            <b>Національного університету "Полтавська політехніка імені Юрія Кондратюка"</b>.<br>
+            Зараз мені <u>19</u> років. Хочу стати програмістом а також  <i>Відвідати Японію</i>.
+        </p>
+
+        <h1><p align="center">Мої хобі</p></h1>
+        <font size="4">Частина моїх хобі:</font>
+        <p align="justify"><ol>
+            <li>
+                Вивчаю іноземні мови, зараз <b>Японську</b>;
+            </li>
+            <li>
+                Полюбляю грати в ігри або cлухати музику, Найчастіше <u><b>Ado</b></u>
+            </li>
+            <li>
+                <a href="https://github.com/retr0nise">Розробка Програм</a> .
+            </li>
+        </ol></p>
+
+        <h2>Програмування: програма для видалення фону на Python</h2>
+        <pre>
+
+
+import tkinter as tk
+
+def remove_bg():
+      
+    from PIL import Image  # type: ignore
+    from PIL import ImageTk # type: ignore
+    Rthreshold1 = ' \n'
+    Gthreshold1 = ' \n'
+    Bthreshold1 = ' \n'
+    print("R =",Rthreshold.get("1.0", tk.END))
+    print("G =",Gthreshold.get("1.0", tk.END))
+    print("B =",Bthreshold.get("1.0", tk.END))
+    
+    print("B =",Bthreshold)
+    if Rthreshold.get("1.0", tk.END) !=  "\n" :
+        Rthreshold1 = Rthreshold.get("1.0", tk.END)
+    if Gthreshold.get("1.0", tk.END) !=  "\n":
+        Gthreshold1 = Gthreshold.get("1.0", tk.END)
+    if Bthreshold.get("1.0", tk.END) !=  "\n":
+        Bthreshold1 = Bthreshold.get("1.0", tk.END)
+    if  Rthreshold1 == ' \n' or Gthreshold1 == ' \n' or Bthreshold1 == ' \n':
+        if Rthreshold1 != ' \n':
+            Bthreshold1 = Rthreshold1
+            Gthreshold1 = Rthreshold1
+        if Gthreshold1 != ' \n':
+            Bthreshold1 = Gthreshold1
+            Rthreshold1 = Gthreshold1
+        if Bthreshold1 != ' \n':
+            Gthreshold1 = Bthreshold1
+            Rthreshold1 = Bthreshold1
+    imagepath = limagepath.get("1.0", tk.END)
+   
+
+    Image_path = imagepath.strip('"" \n')
+    
+    image = Image.open(Image_path)
+    image = image.convert("RGBA")
+    data = image.getdata()
+    if "-" in Rthreshold1 :
+        Rthresholder2 = []
+        Rthresholder2 = Rthreshold1.split("-")
+        Rthresholder = int(Rthresholder2[0].strip('"" \n'))
+        Rthresholder2 = int(Rthresholder2[1].strip('"" \n'))
+    
+    else:
+        Rthresholder = int(Rthreshold1.strip('"" \n'))
+        Rthresholder2 = 255
+
+    if  "-" in Gthreshold1:
+        Gthresholder2 = []
+        Gthresholder2 = Gthreshold1.split("-")
+        Gthresholder = int(Gthresholder2[0].strip('"" \n'))
+        Gthresholder2 = int(Gthresholder2[1].strip('"" \n'))
+    
+    else:
+        Gthresholder = int(Gthreshold1.strip('"" \n'))
+        Gthresholder2 = 255
+    if "-" in Bthreshold1:
+        
+        Bthresholder2 = []
+        Bthresholder2 = Bthreshold1.split("-")
+        Bthresholder = int(Bthresholder2[0].strip('"" \n'))
+        Bthresholder2 = int(Bthresholder2[1].strip('"" \n'))
+    else:
+        Bthresholder = int(Bthreshold1.strip('"" \n'))
+        Bthresholder2 = 255
+       
+    if "-" not in Rthreshold1 and "-" not in Gthreshold1 and "-" not in Bthreshold1:
+            Rthresholder = int(Rthreshold1.strip('"" \n'))
+            Gthresholder = int(Gthreshold1.strip('"" \n'))
+            Bthresholder = int(Bthreshold1.strip('"" \n'))
+            Rthresholder2 = 255
+            Gthresholder2 = 255
+            Bthresholder2 = 255
+    new_data = []
+
+    for item in data:
+       
+        if (item[0] >= Rthresholder and item[0]<= Rthresholder2) or (item[1] >= Gthresholder and item[1]<= Gthresholder2) or (item[2] >= Bthresholder and item[2]<= Bthresholder2):
+        
+            new_data.append((255, 255, 255, 0))
+        else:
+           
+            new_data.append(item)
+    return new_data
+    
+def on_click():
+    
+    from PIL import Image  # type: ignore
+    from PIL import ImageTk # type: ignore
+   
+
+
+    image = Image.open(limagepath.get("1.0", tk.END).strip('"" \n'))
+    image = image.convert("RGBA")
+    image.putdata(remove_bg())
+
+    savepath = lsavepath.get("1.0", tk.END)
+    output_path = savepath.strip('"" \n')
+    
+    image.save(output_path, "PNG")
+    
+def on_click2():
+   
+
+    from PIL import Image  # type: ignore
+    from PIL import ImageTk # type: ignore
+    image = Image.open(limagepath.get("1.0", tk.END).strip('"" \n'))
+    image = image.convert("RGBA")
+    image.putdata(remove_bg())
+    image2 = image.resize((300,200))
+    lokalimage = ImageTk.PhotoImage(image2)
+    label5.config(image=lokalimage)
+
+    
+    image2.save(0, "PNG")
+    
+    
+  
+    
+  
+    
+
+root = tk.Tk()
+root.title("Bg remover")
+
+
+label = tk.Label(root, text="input image path")
+label.pack(expand=0)
+limagepath = tk.Text(root, height=0, width=50)
+limagepath.pack(expand=0)
+
+labelG = tk.Label(root,  text="input G ")
+labelG.pack(anchor="w")
+Gthreshold = tk.Text(root, height=0, width=10)
+Rthreshold = tk.Text(root, height=0, width=10)
+Gthreshold.pack(expand=0,anchor="w")
+labelR = tk.Label(root,  text="input R")
+labelR.pack(expand=0,anchor="center")
+Rthreshold.pack(expand=0,anchor="center")
+labelB = tk.Label(root,  text="input B ")
+labelB.pack(anchor="e")
+Bthreshold = tk.Text(root, height=0, width=10)
+Bthreshold.pack(expand=0,anchor="e")
+label5 = tk.Label(root)
+label5.pack(expand=0)
+
+
+
+button2 = tk.Button(root, text="see result", command=on_click2)
+button2.pack(expand=0)
+label2 = tk.Label(root,  text="input save path")
+label2.pack(expand=0)
+lsavepath = tk.Text(root, height=0, width=50)
+lsavepath.pack(expand=0)
+button = tk.Button(root, text="Save", command=on_click)
+button.pack(expand=0)
+
+root.mainloop()
+
+               </pre>
+
+        <h2><a href="KurbalaLab05-3.html" target="_self">Мої гіперпосилання</a></h2>
+
+        <p align="right"><i><u><a href="https://retr0nise@gmail.com/" target="_blank">Студент групи 305-ТН Курбала М.С.</a></u></i></p>
+    </body>
+</html>
